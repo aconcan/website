@@ -1,0 +1,30 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import "../../styles/global.css";
+
+const posts = (await getCollection("blog")).sort(
+    (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+
+const formatDate = (date: Date) =>
+    date
+        .toLocaleDateString("en-GB", {
+            day: "2-digit",
+            month: "short",
+            year: "numeric",
+        })
+        .toLowerCase();
+---
+
+<Layout>
+    <h1>brain to paper</h1>
+    <ul class="posts">
+        {posts.map((post) => (
+            <li class="post">
+                <a href={`/blog/${post.id}`}>{post.data.title}</a>
+                <span class="post-date">{formatDate(post.data.date)}</span>
+            </li>
+        ))}
+    </ul>
+</Layout>

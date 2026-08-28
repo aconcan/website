@@ -8,6 +8,17 @@ import "../styles/global.css";
     <link rel="icon" href="/circle.svg" type="image/svg+xml">
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>aconcan</title>
+    <script is:inline>
+        function applyTheme() {
+            document.documentElement.classList.toggle(
+                "dark",
+                localStorage.getItem("theme") === "dark"
+            );
+        }
+        applyTheme();
+        // Re-apply on bfcache restore
+        window.addEventListener("pageshow", applyTheme);
+    </script>
 </head>
 
 <body>
@@ -33,7 +44,8 @@ import "../styles/global.css";
         const root = document.documentElement;
 
         document.getElementById("themeToggle").onclick = () => {
-            root.classList.toggle("dark");
+            const isDark = root.classList.toggle("dark");
+            localStorage.setItem("theme", isDark ? "dark" : "light");
         };
     });
 </script>

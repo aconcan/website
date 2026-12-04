@@ -95,7 +95,18 @@ main {
 
 .intro {
     margin-bottom: 32px;
+}
+
+.intro-title {
+    font-size: 20px;
+    font-weight: 450;
+    margin: 0 0 8px;
+}
+
+.intro-tagline {
     line-height: 1.6;
+    opacity: 0.7;
+    margin: 0;
 }
 
 .timeline-label {

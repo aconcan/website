@@ -126,7 +126,29 @@ main {
     opacity: 0.5;
 }
 
-.links {
+.contact-links {
+    margin-top: 24px;
+}
+
+.contact-row {
+    display: grid;
+    grid-template-columns: 88px 1fr;
+    margin: 10px 0;
+}
+
+.external-link {
+    text-decoration: none;
+}
+
+.external-arrow {
+    display: inline-block;
+    opacity: 0.5;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.external-link:hover .external-arrow {
+    opacity: 1;
+    transform: translate(2px, -2px);
 }
 
 .posts {

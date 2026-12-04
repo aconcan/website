@@ -1,12 +1,22 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import "../styles/global.css";
+
+const links = [
+    { label: "github", handle: "aconcan", href: "https://github.com/aconcan" },
+    { label: "linkedin", handle: "aimeeconcannon", href: "https://www.linkedin.com/in/aimeeconcannon/" },
+];
 ---
 
 <Layout>
-    <h1>say hi back</h1>
-    <p class="links">
-        <a href="https://github.com/aconcan">github</a><br>
-        <a href="https://www.linkedin.com/in/aimeeconcannon/">linkedin</a>
-    </p>
+    <p class="intro-title">say hi back</p>
+
+    <div class="contact-links">
+        {links.map(({ label, handle, href }) => (
+            <div class="contact-row">
+                <span class="timeline-when">{label}</span>
+                <a href={href} class="external-link">{handle} <span class="external-arrow">↗</span></a>
+            </div>
+        ))}
+    </div>
 </Layout>

@@ -2,17 +2,15 @@
 import "../styles/global.css";
 
 interface Props {
-    title?: string;
     description?: string;
     noindex?: boolean;
 }
 
 const {
-    title,
     description = "aimée concannon is a software engineer building payments infrastructure for the internet.",
     noindex = false,
 } = Astro.props;
-const fullTitle = title ? `${title} · aimée concannon` : "aimée concannon";
+const fullTitle = "aimée concannon";
 const canonical = new URL(Astro.url.pathname, Astro.site);
 
 // Tells search engines who the site is about, and links the same person across profiles

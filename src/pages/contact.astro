@@ -5,6 +5,7 @@ import "../styles/global.css";
 const links = [
     { label: "github", handle: "aconcan", href: "https://github.com/aconcan" },
     { label: "linkedin", handle: "aimeeconcannon", href: "https://www.linkedin.com/in/aimeeconcannon/" },
+    { label: "x", handle: "ac0ncan", href: "https://x.com/ac0ncan" },
 ];
 ---
 
@@ -15,7 +16,7 @@ const links = [
         {links.map(({ label, handle, href }) => (
             <div class="contact-row">
                 <span class="timeline-when">{label}</span>
-                <a href={href} class="external-link">{handle} <span class="external-arrow">↗</span></a>
+                <a href={href} class="external-link">{handle} <span class="external-arrow">~</span></a>
             </div>
         ))}
     </div>

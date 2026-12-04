@@ -136,11 +136,31 @@ main {
 }
 
 .post {
+    margin: 10px 0 24px;
+}
+
+.post-header {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
     gap: 16px;
-    margin: 10px 0;
+}
+
+.post-description {
+    margin: 6px 0 0;
+    font-size: 14px;
+    line-height: 1.5;
+    opacity: 0.6;
+}
+
+.rss-link {
+    font-size: 13px;
+    opacity: 0.5;
+    text-decoration: none;
+}
+
+.rss-link:hover {
+    opacity: 1;
 }
 
 .post-date {

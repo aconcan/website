@@ -1,88 +1,69 @@
 ---
 import "../styles/global.css";
 import Layout from "../layouts/Layout.astro";
+
+const projects = [
+    {
+        title: "3ds server runtime",
+        summary: "passes fime certification across every current 3ds protocol version",
+        details: [
+            "designed and built a 3ds server runtime in kotlin that passes the fime certification test suites across all current 3ds protocol versions.",
+            "translated emvco specifications into executable authentication flows, fully compliant with certification constraints, on an extremely compressed timeline.",
+        ],
+        tech: ["kotlin", "spring boot", "postgres", "jooq", "flyway"],
+    },
+    {
+        title: "async job worker pool",
+        summary: "shared compute pool async jobs across the platform",
+        details: [
+            "designed and built a distributed job execution service that unified asynchronous workloads into a shared compute pool across the application.",
+            "this standardised how async jobs run, removed the need for custom per-service infrastructure, improved reliability, and made autoscaling background jobs possible.",
+        ],
+        tech: ["typescript", "node", "ecs", "sqs", "terraform", "redis"],
+    },
+    {
+        title: "production aws sdk migration",
+        summary: "migrated core infrastructure from aws v2 to v3 sdks in production, with zero disruption",
+        details: [
+            "migrated heavily used services from aws v2 to v3 sdks, including s3 integrations a large share of the system depends on.",
+            "refactored client injection patterns and introduced safe rollout mechanisms to eliminate legacy security vulnerabilities.",
+        ],
+        tech: ["typescript", "inversify", "aws sdks"],
+    },
+    {
+        title: "accessibility audit cli",
+        summary: "automated wcag 2.1 audits across large sets of html templates",
+        details: [
+            "built a cli for automated, rule-based wcag 2.1 accessibility validation across large sets of html templates.",
+            "supports batch auditing, ci integration, and structured reporting for large-scale remediation.",
+        ],
+        tech: ["node", "axe-core", "cicd", "html"],
+    },
+    {
+        title: "analytics platform expansion",
+        summary: "real-time and historical analytics on a single opensearch event pipeline",
+        details: [
+            "delivered multi-tab analytics views exposing transaction, integration, and third-party processing data across core workflows.",
+            "built custom event emission to stream application and system metrics into opensearch, with query-backed dashboards supporting both time-series and tabular aggregations.",
+        ],
+        tech: ["opensearch", "typescript", "node"],
+    },
+];
 ---
 
 <Layout>
-    <h1 class="intro-title">2026</h1>
-    <span class="timeline-when">(@apata)</span>
-    <details class="work-item">
-        <summary><span class="marker">▸</span> 3DS Server Runtime</summary>
-        <p>
-            Designed and implemented a 3DS Server runtime in Kotlin, capable of passing FIME certification test suites across all current 3DS protocol versions.
-        </p>
-        <p>
-            Translated EMVCo specifications into executable authentication flows fully compliant with certification constraints, under an extremely compressed delivery timeline.
-        </p>
+    <h1 class="intro-title">2026 <span class="timeline-when">· apata</span></h1>
 
-        <ul>
-            <li>Kotlin</li>
-            <li>Spring Boot</li>
-            <li>Postgres, jOOQ, Flyway</li>
-        </ul>
-    </details>
-
-    <details class="work-item">
-        <summary><span class="marker">▸</span> Async Job Worker Pool</summary>
-        <p>
-            Architected and implemented a distributed job execution service, that unified asynchronous workloads into a shared compute pool across the application.
-        </p>
-        <p>
-            This standardised async job execution across services, removing the need for custom service infrastructure, improving reliability, and enabling the addition of autoscaling policies for background jobs.
-        </p>
-
-        <ul>
-            <li>Typescript, Node.js</li>
-            <li>AWS (ECS, SQS)</li>
-            <li>Terraform</li>
-            <li>Redis</li>
-        </ul>
-    </details>
-
-    <details class="work-item">
-        <summary><span class="marker">▸</span> Production AWS SDK Migration</summary>
-        <p>
-            Migrated core application infrastructure from AWS SDK v2 to v3 across heavily used services, including S3 integrations forming a significant portion of system dependencies.<br><br>
-            Refactored client injection patterns and introduced safe rollout mechanisms to eliminate legacy security vulnerabilities.<br><br>
-            Successfully migrated the system in production with zero issues.
-        </p>
-
-        <ul>
-            <li>TypeScript, Inversify</li>
-            <li>Design Patterns</li>
-            <li>AWS S3</li>
-            <li>Feature Flags</li>
-        </ul>
-    </details>
-
-    <details class="work-item">
-        <summary><span class="marker">▸</span> Accessibility Audit CLI</summary>
-        <p>
-            Built a CLI tool for automated WCAG 2.1 accessibility validation across large sets of HTML templates using automated rule-based analysis.<br><br>
-            Enabled batch auditing, CI integration, and structured reporting for large-scale remediation of accessibility issues.
-        </p>
-
-        <ul>
-            <li>Node.js</li>
-            <li>axe-core</li>
-            <li>CI/CD</li>
-            <li>HTML</li>
-        </ul>
-    </details>
-
-    <details class="work-item">
-        <summary><span class="marker">▸</span> Analytics Platform Expansion</summary>
-        <p>
-            Delivered multi-tab analytics interfaces exposing structured visibility into transaction, integration, and third-party processing data across core system workflows.<br><br>
-            Implemented a custom event emission to stream application and system metrics into OpenSearch, enabling consistent observability across services.<br><br>
-            Built query-backed analytics surfaces over OpenSearch, supporting both time-series and tabular aggregation models consumed directly by the client-side dashboard UI.<br><br>
-            This enabled unified real-time and historical analytics on a single OpenSearch-backed event pipeline powering dashboard queries.
-        </p>
-
-        <ul>
-            <li>Opensearch</li>
-            <li>Typescript, Node.js</li>
-        </ul>
-    </details>
-    <br>
+    {projects.map(({ title, summary, details, tech }) => (
+        <details class="work-item">
+            <summary>
+                <span class="marker">▸</span> {title}
+                <span class="work-summary">{summary}</span>
+                <span class="work-tech">{tech.join(" · ")}</span>
+            </summary>
+            <div class="work-details">
+                {details.map((paragraph) => <p>{paragraph}</p>)}
+            </div>
+        </details>
+    ))}
 </Layout>

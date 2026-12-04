@@ -26,23 +26,30 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-}
-
-.header-name {
+    flex-wrap: wrap;
+    column-gap: 20px;
     padding: 0 20px;
 }
 
 .header-name a {
     text-decoration: none;
-    color: black;
+    color: var(--accent);
 }
 
-.dark .header-name a {
-    color: var(--text);
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
 }
 
-.header-dark-mode-toggle {
-    padding-right: 20px;
+.header-right a {
+    text-decoration: none;
+    color: var(--accent);
+}
+
+.header-right a[aria-current="page"] {
+    text-decoration: underline;
+    text-underline-offset: 4px;
 }
 
 .toggle {
@@ -86,31 +93,26 @@ main {
     margin: 24px auto;
 }
 
-.journey {
-    width: fit-content;
-    margin: 0 auto;
+.intro {
+    margin-bottom: 32px;
+    line-height: 1.6;
 }
 
-.journey-item {
-    text-align: center;
+.timeline-label {
+    font-size: 14px;
+    font-weight: 400;
+    opacity: 0.5;
+    margin: 32px 0 12px;
 }
 
-.journey-item::after {
-    content: "↓";
-    display: block;
-    opacity: 0.3;
+.timeline-row {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    margin: 8px 0;
 }
 
-.journey-item:last-child::after {
-    content: "";
-}
-
-.work {
-    margin-top: 20px;
-}
-
-.work-details {
-    margin-bottom: 40px;
+.timeline-when {
+    opacity: 0.5;
 }
 
 .links {
@@ -169,6 +171,7 @@ main {
     --text: black;
     --toggle-bg: #e5e5e5;
     --toggle-thumb: black;
+    --accent: #ca8a04;
 }
 
 .dark {
@@ -176,27 +179,11 @@ main {
     --text: #eee;
     --toggle-bg: #333;
     --toggle-thumb: white;
+    --accent: #ca8a04;
 }
 
-.dark a {
-    color: #FFFF00;
-}
-
-.nav-links {
-    display: flex;
-    justify-content: center;
-    gap: 24px;
-    margin-top: 24px;
-}
-
-.nav-links a {
-    text-decoration: none;
-    color: blue
-}
-
-.dark .nav-links a {
-    text-decoration: none;
-    color: #FFFF00
+a {
+    color: var(--accent);
 }
 
 .work-item {
@@ -226,9 +213,5 @@ details[open] .marker {
 }
 
 .marker {
-    color: blue;
-}
-
-.dark .marker {
-    color: #FFFF00;
+    color: var(--accent);
 }

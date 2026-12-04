@@ -1,5 +1,14 @@
 ---
 import "../styles/global.css";
+
+const links = [
+    { href: "/about", label: "about" },
+    { href: "/work", label: "work" },
+    { href: "/blog", label: "blog" },
+    { href: "/contact", label: "contact" },
+];
+const path = Astro.url.pathname;
+const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`);
 ---
 
 <html lang="en">
@@ -28,11 +37,14 @@ import "../styles/global.css";
             <h1>aimée concannon</h1>
         </a>
     </div>
-    <div class="header-dark-mode-toggle">
-        <button id="themeToggle" class="toggle">
+    <nav class="header-right">
+        {links.map(({ href, label }) => (
+            <a href={href} aria-current={isCurrent(href) ? "page" : undefined}>{label}</a>
+        ))}
+        <button id="themeToggle" class="toggle" aria-label="toggle dark mode">
             <span class="toggle-thumb"></span>
         </button>
-    </div>
+    </nav>
 </div>
 
 <main>

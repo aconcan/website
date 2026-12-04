@@ -80,6 +80,7 @@ main {
 
 .profile-image {
     width: 300px;
+    height: auto;
     border-radius: 16px;
     display: block;
     margin: 24px auto;

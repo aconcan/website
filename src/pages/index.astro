@@ -1,12 +1,14 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import "../styles/global.css";
+import { Image } from "astro:assets";
+import dell from "../assets/dell.png";
 ---
 
 <Layout>
     <h1>hi, i'm aimée</h1>
     <p>i like computers</p>
-    <img src="/dell.png" alt="me" class="profile-image">
+    <Image src={dell} alt="me" width={600} class="profile-image" loading="eager" />
 
     <div class="nav-links">
         <a href="/about">about</a>

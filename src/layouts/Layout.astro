@@ -1,6 +1,35 @@
 ---
 import "../styles/global.css";
 
+interface Props {
+    title?: string;
+    description?: string;
+    noindex?: boolean;
+}
+
+const {
+    title,
+    description = "aimée concannon is a software engineer building payments infrastructure for the internet.",
+    noindex = false,
+} = Astro.props;
+const fullTitle = title ? `${title} · aimée concannon` : "aimée concannon";
+const canonical = new URL(Astro.url.pathname, Astro.site);
+
+// Tells search engines who the site is about, and links the same person across profiles
+const person = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: "Aimée Concannon",
+    alternateName: ["Aimee Concannon", "aconcan"],
+    url: "https://aconcan.io",
+    jobTitle: "Software Engineer",
+    sameAs: [
+        "https://github.com/aconcan",
+        "https://www.linkedin.com/in/aimeeconcannon/",
+        "https://x.com/ac0ncan",
+    ],
+};
+
 const links = [
     { href: "/about", label: "about" },
     { href: "/work", label: "work" },
@@ -16,7 +45,16 @@ const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`)
     <meta charset="UTF-8" />
     <link rel="icon" href="/circle.svg" type="image/svg+xml">
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>aconcan</title>
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {!noindex && <link rel="canonical" href={canonical} />}
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+    {path === "/" && <script type="application/ld+json" set:html={JSON.stringify(person)} />}
     <link rel="alternate" type="application/rss+xml" title="aconcan" href="/rss.xml" />
     <script is:inline>
         function applyTheme() {

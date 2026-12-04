@@ -1,0 +1,100 @@
+---
+import Layout from "../layouts/Layout.astro";
+import "../styles/global.css";
+---
+
+<Layout>
+    <div class="lost-page">
+        <svg id="lostPath" class="lost-path" viewBox="0 0 300 300" role="img" aria-label="a path wandering around, never reaching its destination"></svg>
+        <p class="lost-path-seed">404 · <a id="lostPathSeed"></a></p>
+    </div>
+</Layout>
+
+<script>
+    const SIZE = 300;
+    const STEPS = 140;
+    const STEP_LENGTH = 7;
+    const EDGE = 25;
+    const AVOID_RADIUS = 35;
+    const NS = "http://www.w3.org/2000/svg";
+
+    function mulberry32(seed: number) {
+        return () => {
+            seed |= 0;
+            seed = (seed + 0x6d2b79f5) | 0;
+            let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+            t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+            return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+    }
+
+    const param = Number(new URLSearchParams(location.search).get("seed"));
+    const seed = Number.isInteger(param) && param > 0 ? param : Math.floor(Math.random() * 99999) + 1;
+    const rand = mulberry32(seed);
+    const between = (min: number, max: number) => min + rand() * (max - min);
+
+    const turn = (from: number, to: number) => Math.atan2(Math.sin(to - from), Math.cos(to - from));
+
+    const start = { x: between(30, 80), y: between(40, 260) };
+    const dest = { x: between(220, 270), y: between(40, 260) };
+
+    const points = [start];
+    let { x, y } = start;
+    let heading = between(-Math.PI, Math.PI);
+    for (let i = 0; i < STEPS; i++) {
+        const towardDest = Math.atan2(dest.y - y, dest.x - x);
+        const distToDest = Math.hypot(dest.x - x, dest.y - y);
+
+        heading += (rand() - 0.5) * 0.8;
+        heading += turn(heading, towardDest) * 0.05;
+        if (distToDest < AVOID_RADIUS) heading += turn(heading, towardDest + Math.PI) * 0.4;
+        if (x < EDGE || x > SIZE - EDGE || y < EDGE || y > SIZE - EDGE) {
+            heading += turn(heading, Math.atan2(SIZE / 2 - y, SIZE / 2 - x)) * 0.3;
+        }
+
+        x += Math.cos(heading) * STEP_LENGTH;
+        y += Math.sin(heading) * STEP_LENGTH;
+        points.push({ x, y });
+    }
+
+    let d = `M ${points[0].x} ${points[0].y}`;
+    for (let i = 1; i < points.length - 1; i++) {
+        const midX = (points[i].x + points[i + 1].x) / 2;
+        const midY = (points[i].y + points[i + 1].y) / 2;
+        d += ` Q ${points[i].x} ${points[i].y} ${midX} ${midY}`;
+    }
+
+    const svg = document.getElementById("lostPath")!;
+    const el = (tag: string, attrs: Record<string, string | number>, parent: Element = svg) => {
+        const node = document.createElementNS(NS, tag);
+        for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, String(v));
+        parent.appendChild(node);
+        return node;
+    };
+    const label = (text: string, x: number, y: number, parent?: Element) => {
+        el("text", { x, y, class: "lost-path-label", "text-anchor": "middle" }, parent).textContent = text;
+    };
+    const labelY = (y: number) => (y > SIZE - 30 ? y - 14 : y + 22);
+
+    const line = el("path", { d, class: "lost-path-line" }) as SVGPathElement;
+    el("circle", { cx: start.x, cy: start.y, r: 4, class: "lost-path-start" });
+    label("you're lost", Math.max(start.x, 40), labelY(start.y));
+
+    const home = el("a", { href: "/", class: "lost-path-home" });
+    el("circle", { cx: dest.x, cy: dest.y, r: 18, fill: "transparent" }, home);
+    el("circle", { cx: dest.x, cy: dest.y, r: 7, class: "lost-path-dest" }, home);
+    label("home", dest.x, labelY(dest.y), home);
+
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const length = line.getTotalLength();
+        line.style.strokeDasharray = `${length}`;
+        line.style.strokeDashoffset = `${length}`;
+        line.getBoundingClientRect();
+        line.style.transition = "stroke-dashoffset 2.4s ease-in-out";
+        line.style.strokeDashoffset = "0";
+    }
+
+    const seedLink = document.getElementById("lostPathSeed") as HTMLAnchorElement;
+    seedLink.textContent = `pattern #${seed}`;
+    seedLink.href = `?seed=${seed}`;
+</script>

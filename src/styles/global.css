@@ -246,3 +246,69 @@ details[open] .marker {
 .marker {
     color: var(--accent);
 }
+
+/* Fill the viewport below the header so the drawing sits in the middle */
+.lost-page {
+    min-height: calc(100dvh - 200px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.lost-path {
+    display: block;
+    width: 100%;
+    max-width: 300px;
+    margin: 0 auto 8px;
+}
+
+.lost-path-line {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.lost-path-start {
+    fill: var(--accent);
+}
+
+.lost-path-dest {
+    fill: none;
+    stroke: var(--text);
+    stroke-width: 1.5;
+    stroke-dasharray: 3 3;
+    opacity: 0.6;
+}
+
+.lost-path-seed {
+    text-align: center;
+    font-size: 13px;
+    opacity: 0.5;
+}
+
+.lost-path-seed a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.lost-path-label {
+    font-size: 12px;
+    fill: var(--text);
+    opacity: 0.7;
+    stroke: var(--bg);
+    stroke-width: 4px;
+    paint-order: stroke;
+}
+
+.lost-path-home .lost-path-label {
+    fill: var(--accent);
+    opacity: 1;
+}
+
+.lost-path-home:hover .lost-path-dest {
+    stroke: var(--accent);
+    stroke-dasharray: none;
+    opacity: 1;
+}

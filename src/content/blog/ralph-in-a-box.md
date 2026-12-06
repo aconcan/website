@@ -1,12 +1,12 @@
 ---
-title: "Lock him up boys! 🚔 Least-Privilege Sandboxing for Autonomous Agent Development"
+title: "Lock Him Up, Officer! — Least-Privilege Sandboxing for Autonomous Agent Development"
 date: 2026-12-06
-description: "How I run Claude Code unattended in a Ralph loop: a non-root container, a default-deny egress firewall, and git as the only path back to the host. Plus why mounting the Docker socket undoes all of it."
+description: "How I get work done completely autonomously: building the agent sandbox and some easy pitfalls"
 ---
 
-*Building a containment cell for an agent that never asks permission, and some of the jack in the boxes I found along the way.*
+*Building a secure sandbox for your agent, so that it never has to ask your permission, (and some of the jack in the boxes I found along the way).*
 
-I've been playing with loop engineering over the weekend using Geoffrey Huntley's Ralph Wiggum method, and it's pretty great. If you aren't familiar, I'd highly recommend reading his blogpost here: https://ghuntley.com/ralph/. The loop itself is pretty quick to set up. Building somewhere safe for it to run takes much longer, and that's the subject of this piece.
+I've been playing with loop engineering over the weekend using Geoffrey Huntley's Ralph Wiggum method, and it's pretty great. If you aren't familiar, I'd highly recommend reading his blogpost here: https://ghuntley.com/ralph/. The loop itself is pretty quick to set up, but building somewhere safe that I feel comfortable leaving it run takes much longer.
 
 Although you don't *have* to use the `--dangerously-skip-permissions` flag for Ralph loops (or equivalent full-bypass flag for whatever agent you're using), I don't want the loop to stall waiting for manual approvals. So obviously having a pretty tightly controlled sandbox for the agent to run in is super important.
 
@@ -95,15 +95,16 @@ This has implications in the sense that if I want to tweak a spec locally mid-ru
 I mean the point of a setup like this is that it's just the agent doing all the work anyway, so I doubt there will be many (if any) cases where this causes real issues for people, but it's worth pointing out for cases like mid-run spec edits. 
 
 ## What's still not airtight
-Learning as I go here so not expecting everything about this approach to be perfect. Here's where I think the edges are:
+I'm learning as I go here, so I'm not expecting everything about this approach to be perfect. The following are tradeoffs I feel maybe slightly uncomfy about:
 
 - **Ralph can read its own tokens.** `GH_TOKEN` and the claude token sit in env vars, so `env` will print them. The real control is scope: the GitHub token is fine-grained and limited to the one repo.<!-- TODO: confirm scopes -->
 - **GitHub is allowed through the firewall,** which makes it a possible route for exfiltration: issues, PR comments, pushes. Again, token scope is what stops that from being a problem.
 - **Can Ralph mark its own homework?** It can `gh pr merge`, and the ruleset only requires the `test` check to pass. What stops it from editing `ci.yml` so `test` always passes? A fine-grained token *without* the `Workflows` permission rejects any push that touches `.github/workflows/`.<!-- TODO: verify -->
-- **`NET_ADMIN` is still on the container.** The entrypoint needs it to set up iptables. Once we've switched to `ralph`, `grep CapEff /proc/self/status` should show all zeros.<!-- TODO: verify -->
+- **`NET_ADMIN` is still on the container.** The entrypoint needs it to set up iptables. Once we've switched to `ralph`, `grep CapEff /proc/self/status` should show all zeros.
+
+That said, there is a degree of evildoing that you just need to be okay with given the territory. If you want a stronger boundary I'd run it inside a dedicated VM, but as is, this is fine for me.
 
 ## The takeaway
-
 The loop is ten lines. The real work is in the two things around it: **specs** good enough that a goldfish could act on them, and a **boundary** strong enough that it doesn't matter if that goldfish gets a gun.
 
 Ralph is a sweetheart. I just wouldn't give him the keys to the house.

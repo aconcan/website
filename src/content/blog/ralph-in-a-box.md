@@ -1,7 +1,7 @@
 ---
 title: "Lock Him Up, Officer! — Least-Privilege Sandboxing for Autonomous Agent Development"
 date: 2026-12-06
-description: "How I get work done completely autonomously: building the agent sandbox and some easy pitfalls"
+description: "How I get work done completely autonomously; building and agent sandbox and some easy pitfalls"
 ---
 
 *Building a secure sandbox for your agent, so that it never has to ask your permission, (and some of the jack in the boxes I found along the way).*

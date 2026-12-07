@@ -104,8 +104,6 @@ That said, there is a degree of fud that you need to be comfortable with given t
 ## The takeaway
 The Ralph loop is only tenish lines. The real work is in the two things around it: **specs** good enough that a goldfish could act on them, and a **sandbox** strong enough that it doesn't matter if that goldfish loses its mind.
 
-Ralph is a sweetheart. I just wouldn't give him the keys to the house.
-
 ## Reading 
 I did a lot of reading about existing solutions before beginning. I ultimately decided to go from scratch instead using of `/sandbox`, cloning [sandbox-runtime](https://github.com/anthropics/sandbox-runtime), or cloning [devcontainer](https://github.com/anthropics/claude-code/tree/main/.devcontainer). This was mostly for learning purposes and higher customisability. Either way, here's what I read:
 

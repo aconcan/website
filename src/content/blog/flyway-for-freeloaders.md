@@ -1,5 +1,5 @@
 ---
-title: "Flyway for Freeloaders — Rollback On a Dime"
+title: "Flyway for Freeloaders: Rollback On a Dime"
 date: 2026-08-25
 description: "A single command to roll back applied migrations with Flyway Community Edition, no license, no undo command, no crying in the club."
 ---

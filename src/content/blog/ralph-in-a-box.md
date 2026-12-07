@@ -107,7 +107,7 @@ The Ralph loop is only tenish lines. The real work is in the two things around i
 Ralph is a sweetheart. I just wouldn't give him the keys to the house.
 
 ## Reading 
-I did a lot of reading about existing solutions before beginning. I ultimately decided to go from scratch instead using `/sandbox`, cloning [sandbox-runtime](https://github.com/anthropics/sandbox-runtime), or cloning [devcontainer](https://github.com/anthropics/claude-code/tree/main/.devcontainer), mostly for learning purposes and higher customisability. Either way, here's what I read:
+I did a lot of reading about existing solutions before beginning. I ultimately decided to go from scratch instead using of `/sandbox`, cloning [sandbox-runtime](https://github.com/anthropics/sandbox-runtime), or cloning [devcontainer](https://github.com/anthropics/claude-code/tree/main/.devcontainer). This was mostly for learning purposes and higher customisability. Either way, here's what I read:
 
 - [Anthropic: Making Claude Code more secure and autonomous](https://www.anthropic.com/research/claude-code-sandboxing)
 - [Choose a sandbox environment](https://code.claude.com/docs/en/sandbox-environments)

@@ -8,7 +8,7 @@ description: "Getting autonomous work done securely; building an agent sandbox, 
 
 I've been playing with loop engineering over the weekend using Geoffrey Huntley's Ralph Wiggum method, and it's pretty great. If you aren't familiar, I'd highly recommend reading his blog post [here](https://ghuntley.com/ralph/). The loop itself is pretty quick to set up, but building somewhere safe I felt comfortable leaving it run took much longer.
 
-Although you don't *have* to use the `--dangerously-skip-permissions` flag for Ralph loops (or equivalent full-bypass flag for whatever agent you're using), I didn't want the loop to stall waiting for manual approvals. So obviously having a tightly restricted sandbox for the agent to run was super important.
+Although using the `--dangerously-skip-permissions` flag for Ralph loops (or equivalent full-bypass flag for whatever agent you're using) isn't *essential*, I didn't want the loop to stall waiting for manual approvals. So having a tightly restricted sandbox for the agent to run in was super important.
 
 ## Why the sandbox matters
 Normally Claude stops and asks permission before it runs a shell command, edits a file or hits the network. `--dangerously-skip-permissions` turns all of that off. Raw dogging this loop on your personal laptop unsandboxed means the process running **as you**, with your shell, your filesystem and your network, doing whatever it decides is a good idea. To be specific, it can do all of the following:
@@ -109,8 +109,8 @@ Ralph is a sweetheart. I just wouldn't give him the keys to the house.
 ## Reading 
 I did a lot of reading about existing solutions before beginning. I ultimately decided to go from scratch instead using `/sandbox`, cloning [sandbox-runtime](https://github.com/anthropics/sandbox-runtime), or cloning [devcontainer](https://github.com/anthropics/claude-code/tree/main/.devcontainer), mostly for learning purposes and higher customisability. Either way, here's what I read:
 
-[Anthropic: Making Claude Code more secure and autonomous](https://www.anthropic.com/research/claude-code-sandboxing)
-[Choose a sandbox environment](https://code.claude.com/docs/en/sandbox-environments)
-[Other LLM gateways](https://code.claude.com/docs/en/llm-gateway)
-[Docker Sandboxes](https://docs.docker.com/ai/sandboxes/)
-[11 Tips For AI Coding With Ralph Wiggum](https://www.aihero.dev/tips-for-ai-coding-with-ralph-wiggum)
+- [Anthropic: Making Claude Code more secure and autonomous](https://www.anthropic.com/research/claude-code-sandboxing)
+- [Choose a sandbox environment](https://code.claude.com/docs/en/sandbox-environments)
+- [Other LLM gateways](https://code.claude.com/docs/en/llm-gateway)
+- [Docker Sandboxes](https://docs.docker.com/ai/sandboxes/)
+- [11 Tips For AI Coding With Ralph Wiggum](https://www.aihero.dev/tips-for-ai-coding-with-ralph-wiggum)
